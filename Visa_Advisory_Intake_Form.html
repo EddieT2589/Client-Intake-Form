@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visa Advisory — Client Intake Form</title>
+<style>
+  :root {
+    --navy: #0C447C; --blue: #185FA5; --lblue: #E6F1FB;
+    --teal: #085041; --lteal: #E1F5EE;
+    --green: #1D9E75; --lgreen: #EAF3DE; --dgreen: #27500A;
+    --amber: #854F0B; --lamber: #FAEEDA;
+    --purple: #3C3489; --lpurple: #EEEDFE;
+    --red: #A32D2D; --lred: #FCEBEB;
+    --gray: #5F5E5A; --lgray: #F5F5F3;
+    --border: #D8D8D4;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #F0EEE8;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    color: #1a1a18;
+    line-height: 1.6;
+  }
+  .form-shell {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .form-brand {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .form-brand .logo-mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--navy); color: #fff;
+    font-size: 20px; font-weight: 700; margin-bottom: 12px;
+  }
+  .form-brand h1 { font-size: 22px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .form-brand p { font-size: 14px; color: var(--gray); }
+
+  /* Progress */
+  .progress-wrap { margin-bottom: 2rem; }
+  .progress-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--gray); margin-bottom: 6px; }
+  .progress-track { height: 4px; background: var(--border); border-radius: 2px; }
+  .progress-fill { height: 4px; background: var(--blue); border-radius: 2px; transition: width 0.4s ease; }
+  .page-indicator { font-size: 13px; color: var(--gray); text-align: center; margin-top: 6px; }
+
+  /* Card */
+  .form-card {
+    background: #fff;
+    border-radius: 16px;
+    border: 0.5px solid var(--border);
+    padding: 2rem;
+    margin-bottom: 1rem;
+  }
+  .page-section { display: none; }
+  .page-section.active { display: block; }
+
+  .section-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600; padding: 4px 12px;
+    border-radius: 20px; margin-bottom: 16px;
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .section-title { font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .section-desc { font-size: 14px; color: var(--gray); margin-bottom: 24px; line-height: 1.5; }
+
+  /* Field groups */
+  .field-group { margin-bottom: 20px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  @media (max-width: 520px) { .field-row { grid-template-columns: 1fr; } }
+
+  label.field-label {
+    display: block; font-size: 13px; font-weight: 600;
+    color: #2a2a28; margin-bottom: 6px;
+  }
+  label.field-label .req { color: var(--red); margin-left: 2px; }
+  label.field-label .opt-tag {
+    font-size: 11px; font-weight: 400; color: var(--gray);
+    background: var(--lgray); padding: 1px 6px; border-radius: 4px; margin-left: 4px;
+  }
+  .field-hint { font-size: 12px; color: var(--gray); margin-bottom: 6px; font-style: italic; line-height: 1.4; }
+
+  input[type=text], input[type=email], input[type=tel], input[type=date],
+  input[type=number], select, textarea {
+    width: 100%; padding: 10px 14px;
+    border: 1px solid var(--border); border-radius: 8px;
+    font-size: 14px; font-family: inherit; color: #1a1a18;
+    background: #fff; transition: border-color 0.15s, box-shadow 0.15s;
+    appearance: none; -webkit-appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(24,95,165,0.12);
+  }
+  input.invalid, select.invalid, textarea.invalid {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(163,45,45,0.10);
+  }
+  textarea { resize: vertical; min-height: 90px; line-height: 1.5; }
+  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235F5E5A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 36px; }
+  .error-msg { font-size: 12px; color: var(--red); margin-top: 4px; display: none; }
+  .error-msg.show { display: block; }
+
+  /* Radio & Checkbox groups */
+  .choice-group { display: flex; flex-direction: column; gap: 8px; }
+  .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 420px) { .choice-grid { grid-template-columns: 1fr; } }
+  .choice-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 14px; border: 1px solid var(--border);
+    border-radius: 8px; cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    font-size: 14px; color: #2a2a28;
+  }
+  .choice-item:hover { border-color: var(--blue); background: var(--lblue); }
+  .choice-item input { margin-top: 2px; accent-color: var(--blue); flex-shrink: 0; width: 16px; height: 16px; }
+  .choice-item.selected { border-color: var(--blue); background: var(--lblue); }
+
+  /* Conditional field */
+  .cond-field { display: none; }
+  .cond-field.show { display: block; }
+
+  /* Alert box */
+  .alert-info {
+    background: var(--lblue); border-left: 3px solid var(--blue);
+    border-radius: 0 8px 8px 0; padding: 12px 16px;
+    font-size: 13px; color: var(--navy); line-height: 1.5;
+    margin-bottom: 20px;
+  }
+  .alert-tip {
+    background: var(--lteal); border-left: 3px solid var(--teal);
+    border-radius: 0 8px 8px 0; padding: 12px 16px;
+    font-size: 13px; color: var(--teal); line-height: 1.5;
+    margin-bottom: 20px;
+  }
+
+  /* Declaration */
+  .declaration-box {
+    background: var(--lgray); border: 1px solid var(--border);
+    border-radius: 8px; padding: 16px; font-size: 13px;
+    color: var(--gray); line-height: 1.7; margin-bottom: 20px;
+  }
+  .declaration-box ol { padding-left: 18px; margin-top: 8px; }
+  .declaration-box li { margin-bottom: 6px; }
+
+  /* Nav buttons */
+  .nav-row {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 28px; gap: 12px;
+  }
+  .btn {
+    padding: 12px 28px; border-radius: 10px; font-size: 15px;
+    font-weight: 600; cursor: pointer; border: none; transition: all 0.15s;
+    font-family: inherit;
+  }
+  .btn-back {
+    background: #fff; color: var(--gray);
+    border: 1px solid var(--border);
+  }
+  .btn-back:hover { background: var(--lgray); }
+  .btn-next {
+    background: var(--blue); color: #fff; margin-left: auto;
+    min-width: 140px;
+  }
+  .btn-next:hover { background: var(--navy); }
+  .btn-submit {
+    background: var(--dgreen); color: #fff; margin-left: auto;
+    min-width: 160px;
+  }
+  .btn-submit:hover { background: var(--teal); }
+
+  /* Thank you */
+  .thankyou { text-align: center; padding: 2rem 1rem; }
+  .thankyou .checkmark {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: var(--lgreen); margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .thankyou .checkmark svg { width: 32px; height: 32px; }
+  .thankyou h2 { font-size: 22px; font-weight: 700; color: var(--dgreen); margin-bottom: 10px; }
+  .thankyou p { font-size: 14px; color: var(--gray); max-width: 420px; margin: 0 auto 8px; line-height: 1.6; }
+  .next-steps { background: var(--lgray); border-radius: 10px; padding: 16px 20px; margin-top: 20px; text-align: left; }
+  .next-steps h3 { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 10px; }
+  .next-steps ol { padding-left: 18px; font-size: 13px; color: var(--gray); line-height: 1.8; }
+
+  /* Formspree note */
+  .formspree-note {
+    text-align: center; font-size: 12px; color: var(--gray);
+    margin-top: 12px; padding: 0 1rem;
+  }
+  .formspree-note a { color: var(--blue); }
+</style>
+</head>
+<body>
+
+<div class="form-shell">
+  <div class="form-brand">
+    <div class="logo-mark">VA</div>
+    <h1>Visa Advisory Services</h1>
+    <p>Client Intake Form &mdash; confidential &amp; secure</p>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-labels">
+      <span id="prog-label">Getting started</span>
+      <span id="prog-pct">0%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="page-indicator" id="prog-pages">Step 1 of 8</div>
+  </div>
+
+  <form id="intake-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+
+    <!-- ── PAGE 1: Personal ── -->
+    <div class="page-section active" data-page="1">
+      <div class="form-card">
+        <span class="section-badge" style="background:var(--lblue);color:var(--navy)">Section 1 of 8</span>
+        <h2 class="section-title">Personal details</h2>
+        <p class="section-desc">Tell us about yourself. Please answer exactly as your details appear on your passport.</p>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label" for="fullname">Full legal name <span class="req">*</span></label>
+            <div class="field-hint">Exactly as on your passport</div>
+            <input type="text" id="fullname" name="fullname" placeholder="e.g. Ama Owusu" required>
+            <div class="error-msg" id="err-fullname">Please enter your full name.</div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="dob">Date of birth <span class="req">*</span></label>
+            <input type="date" id="dob" name="dob" required>
+            <div class="error-msg" id="err-dob">Please enter your date of birth.</div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label" for="nationality">Nationality <span class="req">*</span></label>
+            <select id="nationality" name="nationality" required>
+              <option value="">Select your nationality</option>
+              <option>Ghanaian</option><option>Nigerian</option><option>Kenyan</option>
+              <option>South African</option><option>Cameroonian</option><option>Ivorian</option>
+              <option>Other African</option><option>Other</option>
+            </select>
+            <div class="error-msg" id="err-nationality">Please select your nationality.</div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="gender">Gender <span class="req">*</span></label>
+            <select id="gender" name="gender" required>
+              <option value="">Select</option>
+              <option>Male</option><option>Female</option><option>Prefer not to say</option>
+            </select>
+            <div class="error-msg" id="err-gender">Please select your gender.</div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label" for="phone">WhatsApp number <span class="req">*</span></label>
+            <div class="field-hint">Include country code, e.g. +233 20 123 4567</div>
+            <input type="tel" id="phone" name="phone" placeholder="+233 20 000 0000" required>
+            <div class="error-msg" id="err-phone">Please enter your WhatsApp number.</div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="email">Email address <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            <div class="error-msg" id="err-email">Please enter a valid email.</div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="address">Home address <span class="req">*</span></label>
+          <div class="field-hint">Street, town/city, region</div>
+          <textarea id="address" name="address" rows="2" placeholder="e.g. 12 Ring Road, East Legon, Accra" required></textarea>
+          <div class="error-msg" id="err-address">Please enter your address.</div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label" for="occupation">Occupation &amp; employer <span class="req">*</span></label>
+            <div class="field-hint">Job title and employer name</div>
+            <input type="text" id="occupation" name="occupation" placeholder="e.g. Teacher — Accra International School" required>
+            <div class="error-msg" id="err-occupation">Please enter your occupation.</div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="emp-status">Employment status <span class="req">*</span></label>
+            <select id="emp-status" name="employment_status" required>
+              <option value="">Select</option>
+              <option>Employed (full-time)</option><option>Employed (part-time)</option>
+              <option>Self-employed / business owner</option><option>Student</option>
+              <option>Unemployed</option><option>Retired</option>
+            </select>
+            <div class="error-msg" id="err-emp-status">Please select your status.</div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Marital status <span class="req">*</span></label>
+          <div class="choice-grid" id="marital-group">
+            <label class="choice-item"><input type="radio" name="marital_status" value="Single" required> Single</label>
+            <label class="choice-item"><input type="radio" name="marital_status" value="Married"> Married</label>
+            <label class="choice-item"><input type="radio" name="marital_status" value="Divorced"> Divorced</label>
+            <label class="choice-item"><input type="radio" name="marital_status" value="Widowed"> Widowed</label>
+            <label class="choice-item"><input type="radio" name="marital_status" value="Separated"> Separated</label>
+          </div>
+          <div class="error-msg" id="err-marital">Please select your marital status.</div>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button type="button" class="btn btn-next" onclick="goNext(1)">Continue &rarr;</button>
+      </div>
+    </div>
+
+    <!-- ── PAGE 2: Passport ── -->
+    <div class="page-section" data-page="2">
+      <div class="form-card">
+        <span class="section-badge" style="background:var(--lteal);color:var(--teal)">Section 2 of 8</span>
+        <h2 class="section-title">Passport &amp; travel history</h2>
+        <p class="section-desc">We need your passport details and travel history to assess your profile.</p>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label" for="passport-num">Passport number <span class="req">*</span></label>
+            <div class="field-hint">Found on the photo page, top right</div>
+            <input type="text" id="passport-num" name="passport_number" placeholder="e.g. GHA1234567" required>
+            <div class="error-msg" id="err-passport-num">Please enter your passport number.</div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="passport-exp">Passport expiry date <span class="req">*</span></label>
+            <div class="field-hint">Must be valid 6+ months beyond travel</div>
+            <input type="date" id="passport-exp" name="passport_expiry" required>
+            <div class="error-msg" id="err-passport-exp">Please enter the expiry date.</div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Do you hold any other passports or citizenships? <span class="req">*</span></label>
+          <div class="choice-group">
+            <label class="choice-item"><input type="radio" name="other_passport" value="Yes" onchange="toggleCond('other-passport-detail','Yes',this.value)"> Yes</label>
+            <label class="choice-item"><input type="radio" name="other_passport" value="No" onchange="toggleCond('other-passport-detail','Yes',this.value)"> No</label>
+          </div>
+          <div class="error-msg" id="err-other-passport">Please select an option.</div>
+        </div>
+        <div class="field-group cond-field" id="other-passport-detail">
+          <label class="field-label" for="other-passport-info">Other passport details</label>
+          <input type="text" id="other-passport-info" name="other_passport_details" placeholder="e.g. UK — 123456789">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Have you ever been refused a visa? <span class="req">*</span></label>
+          <div class="choice-group">
+            <label class="choice-item"><input type="radio" name="refused" value="Yes" onchange="toggleCond('refused-detail','Yes',this.value)"> Yes</label>
+            <label class="choice-item"><input type="radio" name="refused" value="No" onchange="toggleCond('refused-detail','Yes',this.value)"> No</label>
+          </div>
+          <div class="error-msg" id="err-refused">Please select an option.</div>
+        </div>
+        <div class="field-group cond-field" id="refused-detail">
+          <label class="field-label" for="refused-info">Refusal details</label>
+          <div class="field-hint">Country, year, visa type, and reason given</div>
+          <textarea id="refused-info" name="refusal_details" rows="3" placeholder="e.g. UK visit visa — 2022 — refused due to insufficient financial evidence"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="travel-history">Countries visited in the last 5 years <span class="req">*</span></label>
+          <div class="field-hint">List country and approximate year. Write "None" if you have not travelled recently.</div>
+          <textarea id="travel-history" name="travel_history" rows="3" placeholder="e.g. Nigeria — 2023, Togo — 2022, UK — 2021" required></textarea>
+          <div class="error-msg" id="err-travel-history">Please fill in this field.</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Have you ever overstayed a visa? <span class="req">*</span></label>
+          <div class="choice-group">
+            <label class="choice-item"><input type="radio" name="overstay" value="Yes"> Yes</label>
+            <label class="choice-item"><input type="radio" name="overstay" value="No"> No</label>
+          </div>
+          <div class="error-msg" id="err-overstay">Please select an option.</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Do you have any criminal convictions or legal proceedings? <span class="req">*</span></label>
+          <div class="alert-tip">Please answer honestly. A criminal record does not automatically disqualify you — we will advise you on how to handle it.</div>
+          <div class="choice-group">
+            <label class="choice-item"><input type="radio" name="criminal" value="Yes"> Yes</label>
+            <label class="choice-item"><input type="radio" name="criminal" value="No"> No</label>
+          </div>
+          <div class="error-msg" id="err-criminal">Please select an option.</div>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button type="button" class="btn btn-back" onclick="goBack(2)">&larr; Back</button>
+        <button type="button" class="btn btn-next" onclick="goNext(2)">Continue &rarr;</button>
+      </div>
+    </div>
+
+    <!-- ── PAGE 3: Application ── -->
+    <div class="page-section" data-page="3">
+      <div class="form-card">
+        <span class="section-badge" style="background:var(--lpurple);color:var(--purple)">Section 3 of 8</span>
+        <h2 class="section-title">Your visa application</h2>
+        <p class="section-desc">Tell us about the visa you need and the purpose of your trip.</p>
+
+        <div class="field-group">
+          <label class="field-label">What type of visa are you applying for? <span class="req">*</span></label>
+          <div class="choice-group" id="visa-type-group">
+            <label class="choice-item"><input type="radio" name="visa_type" value="Visit / tourist visa" onchange="handleVisaType(this.value)" required> Visit / tourist visa</label>
+            <label class="choice-item"><input type="radio" name="visa_type" value="Student visa" onchange="handleVisaType(this.value)"> Student visa</label>
+            <label class="choice-item"><input type="radio" name="visa_type" value="Family / spouse visa" onchange="handleVisaType(this.value)"> Family / spouse visa</label>
+          </div>
+          <div class="error-msg" id="err-visa-type">Please select a visa type.</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Which country are you applying to? <span class="req">*</span></label>
+          <div class="choice-grid" id="dest-group">
+            <label class="choice-item"><input type="radio" name="destination" value="United Kingdom (UK)" required> United Kingdom (UK)</label>
+            <label class="choice-item"><input type="radio" name="destination" value="Germany"> Germany</label>
+            <label class="choice-item"><input type="radio" name="destination" value="Other Schengen"> Other Schengen</label>
+            <label class="choice-item"><input type="radio" name="destination" value="Canada"> Canada</label>
+            <label class="choice-item"><input type="radio" name="destination" value="Australia"> Australia</label>
+            <label class="choice-item"><input type="radio" name="destination" value="China"> China</label>
+            <label class="choice-item"><input type="radio" name="destination" value="USA"> USA</label>
+            <label class="choice-item"><input type="radio" name="destination" value="Other" onchange="toggleCond('dest-other-detail','Other',this.value)"> Other</label>
+          </div>
+          <div class="error-msg" id="err-destination">Please select a destination.</div>
+        </div>
+        <div class="field-group cond-field" id="dest-other-detail">
+          <label class="field-label" for="dest-other">Please specify the country</label>
+          <input type="text" id="dest-other" name="destination_other" placeholder="Country name">
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label" for="travel-date">Planned travel date <span class="req">*</span></label>
+            <div class="field-hint">Approximate date is fine</div>
+            <input type="date" id="travel-date" name="travel_date" required>
+            <div class="error-msg" id="err-travel-date">Please enter a travel date.</div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="stay-duration">How long do you plan to stay? <span class="req">*</span></label>
+            <select id="stay-duration" name="stay_duration" required>
+              <option value="">Select duration</option>
+              <option>Less than 2 weeks</option><option>2–4 weeks</option>
+              <option>1–3 months</option><option>3–6 months</option>
+              <option>6–12 months</option><option>More than 1 year</option>
+            </select>
+            <div class="error-msg" id="err-stay-duration">Please select a duration.</div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="purpose">Purpose of your trip <span class="req">*</span></label>
+          <div class="field-hint">Be as specific as possible — the more detail, the stronger your application.</div>
+          <textarea id="purpose" name="purpose" rows="4" placeholder="e.g. I am visiting my sister who lives in London. We plan to attend her graduation ceremony and I will stay for 3 weeks before returning to Ghana." required></textarea>
+          <div class="error-msg" id="err-purpose">Please describe the purpose of your trip.</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="host-details">Host or institution in destination country <span class="opt-tag">Optional</span></label>
+          <div class="field-hint">Name, address, and relationship to you. Leave blank if not applicable.</div>
+          <textarea id="host-details" name="host_details" rows="2" placeholder="e.g. My sister Abena Mensah, 14 Oxford Street, London. Tel: +44 7700 900123"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Have you applied for this visa before? <span class="req">*</span></label>
+          <div class="choice-group">
+            <label class="choice-item"><input type="radio" name="prev_application" value="Yes" onchange="toggleCond('prev-app-detail','Yes',this.value)" required> Yes</label>
+            <label class="choice-item"><input type="radio" name="prev_application" value="No" onchange="toggleCond('prev-app-detail','Yes',this.value)"> No</label>
+          </div>
+          <div class="error-msg" id="err-prev-application">Please select an option.</div>
+        </div>
+        <div class="field-group cond-field" id="prev-app-detail">
+          <label class="field-label" for="prev-app-info">Previous application details</label>
+          <div class="field-hint">When did you apply and what was the outcome?</div>
+          <input type="text" id="prev-app-info" name="prev_application_details" placeholder="e.g. Applied June 2023 — approved">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Will any children under 18 be travelling with you? <span class="req">*</span></label>
+          <div class="choice-group">
+            <label class="choice-item"><input type="radio" name="minors_travelling" value="Yes" onchange="handleMinors(this.value)" required> Yes</label>
+            <label class="choice-item"><input type="radio" name="minors_travelling" value="No" onchange="handleMinors(this.value)"> No</label>
+          </div>
+          <div class="error-msg" id="err-minors-travelling">Please select an option.</div>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button type="button" class="btn btn-back" onclick="goBack(3)">&larr; Back</button>
+        <button type="button" class="btn btn-next" onclick="goNext(3)">Continue &rarr;</button>
+      </div>
+    </div>
+
+    <!-- ── PAGE 4: Financial ── -->
+    <div class="page-section" data-page="4">
+      <div class="form-card">
+        <span class="section-badge" style="background:var(--lamber);color:var(--amber)">Section 4 of 8</span>
+        <h2 class="section-title">Financial profile</h2>
+        <p class="section-desc">Your financial information helps us build a strong case for your application.</p>
+
+        <div class="field-group">
+          <label class="field-label">How do you plan to fund your trip? <span class="req">*</span> <span class="opt-tag">Select all that apply</span></label>
+          <div class="choice-grid" id="funding-group">
+            <label class="choice-item"><input type="checkbox" name="funding[]" value="Personal savings"> Personal savings</label>
+            <label class="choice-item"><input type="checkbox" name="funding[]" value="Salary / employment income"> Salary / employment income</label>
+            <label class="choice-item"><input type="checkbox" name="funding[]" value="Business income"> Business income</label>
+            <label class="choice-item"><input type="checkbox" name="funding[]" value="Sponsored by family" onchange="toggleCondCheck('sponsor-detail',this)"> Sponsored by family</label>
+            <label class="choice-item"><input type="checkbox" name="funding[]" value="Scholarship or grant"> Scholarship or grant</label>
+            <label class="choice-item"><input type="checkbox" name="funding[]" value="Student loan"> Student loan</label>
+          </div>
+          <div class="error-msg" id="err-funding">Please select at least one option.</div>
+        </div>
+
+        <div class="field-group cond-field" id="sponsor-detail">
+          <label class="field-label" for="sponsor-info">Sponsor details</label>
+          <div class="field-hint">Full name, relationship, occupation, country, and whether they can provide a sponsorship letter.</div>
+          <textarea id="sponsor-info" name="sponsor_details" rows="3" placeholder="e.g. Mr Kwame Owusu — my father — retired teacher — lives in UK — able to provide sponsorship letter"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Approximate monthly income / earnings (GHS) <span class="req">*</span></label>
+          <div class="choice-group">
+            <label class="choice-item"><input type="radio" name="monthly_income" value="Below GHS 2,000" required> Below GHS 2,000</label>
+            <label class="choice-item"><input type="radio" name="monthly_income" value="GHS 2,000 – 5,000"> GHS 2,000 – 5,000</label>
+            <label class="choice-item"><input type="radio" name="monthly_income" value="GHS 5,001 – 10,000"> GHS 5,001 – 10,000</label>
+            <label class="choice-item"><input type="radio" name="monthly_income" value="GHS 10,001 – 20,000"> GHS 10,001 – 20,000</label>
+            <label class="choice-item"><input type="radio" name="monthly_income" value="Above GHS 20,000"> Above GHS 20,000</label>
+            <label class="choice-item"><input type="radio" name="monthly_income" value="Sponsored — no personal income"> Sponsored — no personal income</label>
+          </div>
+          <div class="error-msg" id="err-monthly-income">Please select an option.</div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Bank statements available? <span class="req">*</span></label>
+            <select id="bank-stmts" name="bank_statements" required>
+              <option value="">Select</option>
+              <option>Yes — 6 months</option>
+              <option>Yes — 3 months</option>
+              <option>Yes — less than 3 months</option>
+              <option>No</option>
+            </select>
+            <div class="error-msg" id="err-bank-stmts">Please select an option.</div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="bank-name">Name of your main bank <span class="req">*</span></label>
+            <input type="text" id="bank-name" name="bank_name" placeholder="e.g. GCB Bank, Ecobank, MTN MoMo" required>
+            <div class="error-msg" id="err-bank-name">Please enter your bank name.</div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Assets owned in Ghana <span class="req">*</span> <span class="opt-tag">Select all that apply</span></label>
+          <div class="choice-grid">
+            <label class="choice-item"><input type="checkbox" name="assets[]" value="Land or property"> Land or property</label>
+            <label class="choice-item"><input type="checkbox" name="assets[]" value="Vehicle"> A vehicle</label>
+            <label class="choice-item"><input type="checkbox" name="assets[]" value="Registered business"> A registered business</label>
+            <label class="choice-item"><input type="checkbox" name="assets[]" value="Investments or pension"> Investments or pension</label>
+            <label class="choice-item"><input type="checkbox" name="assets[]" value="None"> None of the above</label>
+          </div>
+          <div class="error-msg" id="err-assets">Please select at least one option.</div>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button type="button" class="btn btn-back" onclick="goBack(4)">&larr; Back</button>
+        <button type="button" class="btn btn-next" onclick="goNext(4)">Continue &rarr;</button>
+      </div>
+    </div>
+
+    <!-- ── PAGE 5: Student ── -->
+    <div class="page-section" data-page="5" id="student-page">
+      <div class="form-card">
+        <span class="section-badge" style="background:var(--lpurple);color:var(--purple)">Section 5 of 8</span>
+        <h2 class="section-title">Student visa details</h2>
+        <p class="section-desc">Tell us about the institution and course you intend to study.</p>
+
+        <div class="field-group">
+          <label class="field-label" for="institution">University or college name <span class="req">*</span></label>
+          <div class="field-hint">List all institutions if you have applied to more than one.</div>
+          <input type="text" id="institution" name="institution" placeholder="e.g. University of Manchester, UK">
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label" for="course">Course / programme name <span class="req">*</span></label>
+            <div class="field-hint">Include the level — e.g. MSc, BSc, PhD</div>
+            <input type="text" id="course" name="course" placeholder="e.g. MSc Public Health">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="qualification">Highest qualification to date <span class="req">*</span></label>
+            <select id="qualification" name="highest_qualification">
+              <option value="">Select</option>
+              <option>WASSCE / O-Level</option><option>A-Level / SHS</option>
+              <option>HND</option><option>Bachelor's degree</option>
+              <option>Master's degree</option><option>PhD</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Have you received an offer / CAS / CoE / LOA? <span class="req">*</span></label>
+          <div class="choice-group">
+            <label class="choice-item"><input type="radio" name="offer_received" value="Yes — CAS (UK)" onchange="toggleCond('offer-ref-detail','x',this.value,true)"> Yes — CAS number (UK)</label>
+            <label class="choice-item"><input type="radio" name="offer_received" value="Yes — CoE (Australia)" onchange="toggleCond('offer-ref-detail','x',this.value,true)"> Yes — CoE (Australia)</label>
+            <label class="choice-item"><input type="radio" name="offer_received" value="Yes — LOA / offer letter" onchange="toggleCond('offer-ref-detail','x',this.value,true)"> Yes — LOA / offer letter</label>
+            <label class="choice-item"><input type="radio" name="offer_received" value="Applied — awaiting response" onchange="toggleCond('offer-ref-detail','x','',false)"> Applied — awaiting response</label>
+            <label class="choice-item"><input type="radio" name="offer_received" value="Not yet applied" onchange="toggleCond('offer-ref-detail','x','',false)"> Not yet applied</label>
+          </div>
+        </div>
+        <div class="field-group cond-field" id="offer-ref-detail">
+          <label class="field-label" for="offer-ref">CAS / CoE / LOA reference number</label>
+          <input type="text" id="offer-ref" name="offer_reference" placeholder="Reference number">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">English language test taken? <span class="req">*</span></label>
+          <div class="choice-group">
+            <label class="choice-item"><input type="radio" name="eng_test" value="IELTS" onchange="toggleCond('eng-score-detail','x',this.value,true)"> Yes — IELTS</label>
+            <label class="choice-item"><input type="radio" name="eng_test" value="TOEFL" onchange="toggleCond('eng-score-detail','x',this.value,true)"> Yes — TOEFL</label>
+            <label class="choice-item"><input type="radio" name="eng_test" value="Duolingo" onchange="toggleCond('eng-score-detail','x',this.value,true)"> Yes — Duolingo</label>
+            <label class="choice-item"><input type="radio" name="eng_test" value="Other" onchange="toggleCond('eng-score-detail','x',this.value,true)"> Yes — Other</label>
+            <label class="choice-item"><input type="radio" name="eng_test" value="Not yet" onchange="toggleCond('eng-score-detail','x','',false)"> No — not yet</label>
+            <label class="choice-item"><input type="radio" name="eng_test" value="Not required" onchange="toggleCond('eng-score-detail','x','',false)"> Not required for my course</label>
+          </div>
+        </div>
+        <div class="field-group cond-field" id="eng-score-detail">
+          <label class="field-label" for="eng-score">Your score and test date</label>
+          <input type="text" id="eng-score" name="english_score" placeholder="e.g. IELTS — 6.5 overall — March 2025">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">How will you fund tuition and living costs? <span class="req">*</span></label>
+          <div class="choice-group">
+            <label class="choice-item"><input type="radio" name="study_funding" value="Self-funded"> Self-funded (personal / family)</label>
+            <label class="choice-item"><input type="radio" name="study_funding" value="Government scholarship"> Government scholarship (e.g. Ghana Scholarship Secretariat)</label>
+            <label class="choice-item"><input type="radio" name="study_funding" value="External scholarship"> External scholarship (e.g. Chevening, Commonwealth)</label>
+            <label class="choice-item"><input type="radio" name="study_funding" value="University scholarship"> University scholarship / bursary</label>
+            <label class="choice-item"><input type="radio" name="study_funding" value="Student loan"> Student loan</label>
+            <label class="choice-item"><input type="radio" name="study_funding" value="Employer sponsored"> Sponsored by employer</label>
+          </div>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button type="button" class="btn btn-back" onclick="goBack(5)">&larr; Back</button>
+        <button type="button" class="btn btn-next" onclick="goNext(5)">Continue &rarr;</button>
+      </div>
+    </div>
+
+    <!-- ── PAGE 6: Family ── -->
+    <div class="page-section" data-page="6" id="family-page">
+      <div class="form-card">
+        <span class="section-badge" style="background:var(--lteal);color:var(--teal)">Section 6 of 8</span>
+        <h2 class="section-title">Family / spouse visa details</h2>
+        <p class="section-desc">Tell us about your sponsor — the family member or spouse you are joining.</p>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label" for="sponsor-name">Sponsor's full name <span class="req">*</span></label>
+            <input type="text" id="sponsor-name" name="sponsor_name" placeholder="e.g. Kwame Mensah">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sponsor-relation">Your relationship to sponsor <span class="req">*</span></label>
+            <select id="sponsor-relation" name="sponsor_relationship">
+              <option value="">Select</option>
+              <option>Spouse / husband or wife</option><option>Partner (unmarried)</option>
+              <option>Parent</option><option>Child (adult)</option>
+              <option>Sibling</option><option>Other family member</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Sponsor's immigration status in destination country <span class="req">*</span></label>
+          <div class="choice-group">
+            <label class="choice-item"><input type="radio" name="sponsor_status" value="Citizen"> British / German / Canadian / Australian citizen</label>
+            <label class="choice-item"><input type="radio" name="sponsor_status" value="Permanent resident"> Permanent resident (PR / ILR)</label>
+            <label class="choice-item"><input type="radio" name="sponsor_status" value="Work visa"> On a work visa</label>
+            <label class="choice-item"><input type="radio" name="sponsor_status" value="Student visa"> On a student visa</label>
+            <label class="choice-item"><input type="radio" name="sponsor_status" value="Other"> Other</label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="sponsor-address">Sponsor's full address in destination country <span class="req">*</span></label>
+          <div class="field-hint">Include street address, city, and postcode.</div>
+          <textarea id="sponsor-address" name="sponsor_address" rows="2" placeholder="e.g. 14 Oxford Street, London W1D 1BS, United Kingdom"></textarea>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label" for="relationship-start">When did your relationship begin? <span class="req">*</span></label>
+            <div class="field-hint">Use wedding date for married couples</div>
+            <input type="date" id="relationship-start" name="relationship_start_date">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="marriage-cert">Marriage certificate? <span class="req">*</span></label>
+            <select id="marriage-cert" name="marriage_certificate">
+              <option value="">Select</option>
+              <option>Yes — registered in Ghana</option>
+              <option>Yes — registered in another country</option>
+              <option>No — not legally married</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="family-extra">Any additional details about your relationship? <span class="opt-tag">Optional</span></label>
+          <div class="field-hint">Previous marriages, long-distance details, custody arrangements — anything relevant to your application.</div>
+          <textarea id="family-extra" name="family_extra_details" rows="3" placeholder="Share any additional context here..."></textarea>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button type="button" class="btn btn-back" onclick="goBack(6)">&larr; Back</button>
+        <button type="button" class="btn btn-next" onclick="goNext(6)">Continue &rarr;</button>
+      </div>
+    </div>
+
+    <!-- ── PAGE 7: Minors ── -->
+    <div class="page-section" data-page="7" id="minors-page">
+      <div class="form-card">
+        <span class="section-badge" style="background:#FAECE7;color:#712B13">Section 7 of 8</span>
+        <h2 class="section-title">Children travelling with you</h2>
+        <p class="section-desc">Provide details for each child under 18 who will be travelling.</p>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label" for="num-minors">Number of children under 18 <span class="req">*</span></label>
+            <input type="number" id="num-minors" name="num_minors" min="1" max="10" placeholder="e.g. 2">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="minor-details">Full details for each child <span class="req">*</span></label>
+          <div class="field-hint">For each child: full name, date of birth, relationship to you.</div>
+          <textarea id="minor-details" name="minor_details" rows="4" placeholder="e.g. Kofi Mensah — 12 March 2018 — my son&#10;Akua Mensah — 05 July 2020 — my daughter"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Will both parents be travelling with the child(ren)? <span class="req">*</span></label>
+          <div class="choice-group">
+            <label class="choice-item"><input type="radio" name="both_parents" value="Yes — both travelling" onchange="toggleCond('non-travel-parent','x','',false)"> Yes — both parents are travelling</label>
+            <label class="choice-item"><input type="radio" name="both_parents" value="No — one parent only" onchange="toggleCond('non-travel-parent','x',this.value,true)"> No — only one parent is travelling</label>
+            <label class="choice-item"><input type="radio" name="both_parents" value="Sole guardian" onchange="toggleCond('non-travel-parent','x','',false)"> I am the sole guardian</label>
+          </div>
+        </div>
+
+        <div class="field-group cond-field" id="non-travel-parent">
+          <label class="field-label" for="non-travel-details">Non-travelling parent details</label>
+          <div class="field-hint">Full name, phone number, and whether they can sign a consent letter for the child to travel.</div>
+          <textarea id="non-travel-details" name="non_travelling_parent" rows="2" placeholder="e.g. Mr Kojo Boateng — +233 24 111 2222 — available to sign consent letter"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="child-school">School(s) each child attends in Ghana <span class="opt-tag">Optional</span></label>
+          <input type="text" id="child-school" name="child_schools" placeholder="e.g. Kofi — Accra International School, Year 4">
+        </div>
+      </div>
+      <div class="nav-row">
+        <button type="button" class="btn btn-back" onclick="goBack(7)">&larr; Back</button>
+        <button type="button" class="btn btn-next" onclick="goNext(7)">Continue &rarr;</button>
+      </div>
+    </div>
+
+    <!-- ── PAGE 8: Declaration ── -->
+    <div class="page-section" data-page="8">
+      <div class="form-card">
+        <span class="section-badge" style="background:var(--lgreen);color:var(--dgreen)">Section 8 of 8</span>
+        <h2 class="section-title">Declaration &amp; submission</h2>
+        <p class="section-desc">Please read the declaration below and confirm before submitting.</p>
+
+        <div class="declaration-box">
+          <strong>By submitting this form, I confirm that:</strong>
+          <ol>
+            <li>All information I have provided is accurate and complete to the best of my knowledge.</li>
+            <li>I understand that providing false or misleading information may result in my application being refused and may affect future applications.</li>
+            <li>I agree to promptly notify my consultant of any change in my circumstances that may affect this application.</li>
+            <li>I have read and understood the service agreement and fee structure provided to me.</li>
+          </ol>
+          <p style="margin-top:10px">I give consent for my information to be used solely for the purpose of preparing and submitting my visa application.</p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="additional-info">Anything else we should know? <span class="opt-tag">Optional</span></label>
+          <div class="field-hint">Share any context, concerns, or special circumstances relevant to your application.</div>
+          <textarea id="additional-info" name="additional_info" rows="3" placeholder="Any additional notes or context..."></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="choice-item" style="border-color:var(--blue);background:var(--lblue)">
+            <input type="checkbox" id="declaration-agree" name="declaration_agreed" value="Yes" required style="accent-color:var(--blue)">
+            <span style="font-size:14px;color:var(--navy);font-weight:500">I have read and agree to the declaration above <span style="color:var(--red)">*</span></span>
+          </label>
+          <div class="error-msg" id="err-declaration">You must agree to the declaration to submit.</div>
+        </div>
+
+        <input type="hidden" name="_subject" value="New Visa Advisory Intake Form Submission">
+        <input type="hidden" name="_next" value="">
+        <input type="hidden" name="form_version" value="v1.0">
+      </div>
+      <div class="nav-row">
+        <button type="button" class="btn btn-back" onclick="goBack(8)">&larr; Back</button>
+        <button type="submit" class="btn btn-submit" id="submit-btn">Submit application &rarr;</button>
+      </div>
+    </div>
+
+    <!-- ── THANK YOU ── -->
+    <div class="page-section" data-page="9" id="thankyou-section">
+      <div class="form-card thankyou">
+        <div class="checkmark">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="16" fill="#1D9E75"/>
+            <path d="M9 16.5L13.5 21L23 11" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2>Form submitted successfully!</h2>
+        <p>Thank you for completing the intake form. Your information has been received.</p>
+        <div class="next-steps">
+          <h3>What happens next</h3>
+          <ol>
+            <li>We will review your responses within 24 hours.</li>
+            <li>You will receive a personalised document checklist on WhatsApp.</li>
+            <li>Your consultant will contact you to confirm your consultation appointment.</li>
+          </ol>
+        </div>
+        <p style="margin-top:16px;font-size:13px">For urgent matters, please WhatsApp us directly at your consultant's number.</p>
+      </div>
+    </div>
+
+  </form>
+
+  <p class="formspree-note">
+    To receive submissions by email: create a free account at <a href="https://formspree.io" target="_blank">formspree.io</a>, create a new form, and replace <code>YOUR_FORM_ID</code> in the HTML file with your Formspree form ID.
+  </p>
+</div>
+
+<script>
+const TOTAL_PAGES = 8;
+let currentPage = 1;
+let visaType = '';
+let minorsTravelling = false;
+
+const pageLabels = [
+  '', 'Personal details', 'Passport & travel',
+  'Visa application', 'Financial profile',
+  'Student details', 'Family / spouse details',
+  'Children', 'Declaration'
+];
+
+function updateProgress(page) {
+  const pct = Math.round(((page - 1) / TOTAL_PAGES) * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('prog-label').textContent = pageLabels[page] || '';
+  document.getElementById('prog-pages').textContent = `Step ${page} of ${TOTAL_PAGES}`;
+}
+
+function showPage(n) {
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  const target = document.querySelector(`[data-page="${n}"]`);
+  if (target) { target.classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  currentPage = n;
+  updateProgress(n);
+}
+
+function getPageOrder() {
+  const order = [1, 2, 3, 4];
+  if (visaType === 'Student visa') order.push(5);
+  if (visaType === 'Family / spouse visa') order.push(6);
+  if (minorsTravelling) order.push(7);
+  order.push(8);
+  return order;
+}
+
+function goNext(fromPage) {
+  if (!validatePage(fromPage)) return;
+  const order = getPageOrder();
+  const idx = order.indexOf(fromPage);
+  if (idx < order.length - 1) showPage(order[idx + 1]);
+}
+
+function goBack(fromPage) {
+  const order = getPageOrder();
+  const idx = order.indexOf(fromPage);
+  if (idx > 0) showPage(order[idx - 1]);
+}
+
+function handleVisaType(val) {
+  visaType = val;
+}
+
+function handleMinors(val) {
+  minorsTravelling = (val === 'Yes');
+}
+
+function toggleCond(id, triggerVal, actualVal, show) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (show === undefined) {
+    el.classList.toggle('show', actualVal === triggerVal);
+  } else {
+    el.classList.toggle('show', show);
+  }
+}
+
+function toggleCondCheck(id, checkbox) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const anyChecked = document.querySelectorAll(`input[name="funding[]"][value="Sponsored by family"]:checked`).length > 0;
+  el.classList.toggle('show', anyChecked);
+}
+
+document.querySelectorAll('.choice-item').forEach(item => {
+  item.addEventListener('click', function() {
+    const input = this.querySelector('input');
+    if (input && input.type === 'radio') {
+      const name = input.name;
+      document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+        r.closest('.choice-item').classList.remove('selected');
+      });
+      this.classList.add('selected');
+    }
+  });
+  const inp = item.querySelector('input');
+  if (inp) {
+    inp.addEventListener('change', function() {
+      if (this.type === 'checkbox') {
+        item.classList.toggle('selected', this.checked);
+      }
+    });
+  }
+});
+
+function validatePage(page) {
+  let valid = true;
+
+  function checkField(id, errId, condition) {
+    const el = document.getElementById(id);
+    const err = document.getElementById(errId);
+    if (!el || !err) return;
+    if (!condition) {
+      el.classList.add('invalid'); err.classList.add('show'); valid = false;
+    } else {
+      el.classList.remove('invalid'); err.classList.remove('show');
+    }
+  }
+
+  function checkRadio(name, errId) {
+    const checked = document.querySelector(`input[name="${name}"]:checked`);
+    const err = document.getElementById(errId);
+    if (!err) return;
+    if (!checked) { err.classList.add('show'); valid = false; }
+    else err.classList.remove('show');
+  }
+
+  function checkCheckboxGroup(name, errId) {
+    const checked = document.querySelectorAll(`input[name="${name}"]:checked`).length;
+    const err = document.getElementById(errId);
+    if (!err) return;
+    if (!checked) { err.classList.add('show'); valid = false; }
+    else err.classList.remove('show');
+  }
+
+  if (page === 1) {
+    checkField('fullname', 'err-fullname', document.getElementById('fullname').value.trim());
+    checkField('dob', 'err-dob', document.getElementById('dob').value);
+    checkField('nationality', 'err-nationality', document.getElementById('nationality').value);
+    checkField('gender', 'err-gender', document.getElementById('gender').value);
+    checkField('phone', 'err-phone', document.getElementById('phone').value.trim());
+    checkField('email', 'err-email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById('email').value));
+    checkField('address', 'err-address', document.getElementById('address').value.trim());
+    checkField('occupation', 'err-occupation', document.getElementById('occupation').value.trim());
+    checkField('emp-status', 'err-emp-status', document.getElementById('emp-status').value);
+    checkRadio('marital_status', 'err-marital');
+  }
+  if (page === 2) {
+    checkField('passport-num', 'err-passport-num', document.getElementById('passport-num').value.trim());
+    checkField('passport-exp', 'err-passport-exp', document.getElementById('passport-exp').value);
+    checkRadio('other_passport', 'err-other-passport');
+    checkRadio('refused', 'err-refused');
+    checkField('travel-history', 'err-travel-history', document.getElementById('travel-history').value.trim());
+    checkRadio('overstay', 'err-overstay');
+    checkRadio('criminal', 'err-criminal');
+  }
+  if (page === 3) {
+    checkRadio('visa_type', 'err-visa-type');
+    checkRadio('destination', 'err-destination');
+    checkField('travel-date', 'err-travel-date', document.getElementById('travel-date').value);
+    checkField('stay-duration', 'err-stay-duration', document.getElementById('stay-duration').value);
+    checkField('purpose', 'err-purpose', document.getElementById('purpose').value.trim());
+    checkRadio('prev_application', 'err-prev-application');
+    checkRadio('minors_travelling', 'err-minors-travelling');
+  }
+  if (page === 4) {
+    checkCheckboxGroup('funding[]', 'err-funding');
+    checkRadio('monthly_income', 'err-monthly-income');
+    checkField('bank-stmts', 'err-bank-stmts', document.getElementById('bank-stmts').value);
+    checkField('bank-name', 'err-bank-name', document.getElementById('bank-name').value.trim());
+    checkCheckboxGroup('assets[]', 'err-assets');
+  }
+  if (page === 8) {
+    const agreed = document.getElementById('declaration-agree').checked;
+    const err = document.getElementById('err-declaration');
+    if (!agreed) { err.classList.add('show'); valid = false; }
+    else err.classList.remove('show');
+  }
+  return valid;
+}
+
+document.getElementById('intake-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  if (!validatePage(8)) return;
+
+  const btn = document.getElementById('submit-btn');
+  btn.textContent = 'Submitting...';
+  btn.disabled = true;
+
+  const formId = this.action.includes('mrerkqnq')
+    ? null
+    : this.action;
+
+  if (formId) {
+    try {
+      const data = new FormData(this);
+      const resp = await fetch(this.action, {
+        method: 'POST', body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+      if (resp.ok) {
+        showPage(9);
+      } else {
+        btn.textContent = 'Error — please try again';
+        btn.disabled = false;
+      }
+    } catch {
+      btn.textContent = 'Error — please try again';
+      btn.disabled = false;
+    }
+  } else {
+    showPage(9);
+  }
+});
+
+updateProgress(1);
+</script>
+</body>
+</html>
